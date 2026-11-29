@@ -63,7 +63,7 @@ Monitoring needs every secret referenced by an enabled target. Missing secrets f
 The page and `status.json` come from the same validated snapshot. Fields:
 
 - `schemaVersion` (1), `runKey` (`null` for local no-data output), `generatedAt` (UTC).
-- `checkIntervalSeconds` (300), `staleAfterSeconds` (900), `historyWindowDays` (30), `historyResetReason`.
+- `checkIntervalSeconds` (1800), `staleAfterSeconds` (5400), `historyWindowDays` (30), `historyResetReason`.
 - `sites[]`: `id`, `name`, `publicUrl` (no credentials or query string), `series.definitionRevision`, `latest` (or `null`), `window`, and `recentChecks` (up to 20, newest first).
 - `window`: `startsAt`, `endsAt`, `firstObservedAt`, `successfulChecks`, `totalChecks`, `availabilityPercent`.
 
@@ -71,7 +71,7 @@ Interpreting the numbers:
 
 - `availabilityPercent` is `100 × successfulChecks / totalChecks` over observed checks in the window. It is not continuous uptime. Gaps between observations are excluded, not counted as up or down.
 - With no observations, `availabilityPercent` and `latest` are `null`. The page shows `No data`, never zero or one hundred.
-- A result is a last observation. When `generatedAt` or the visitor's clock is more than 15 minutes past a site's latest observation, the page marks it overdue. An overdue result is not a new outage.
+- A result is a last observation. When `generatedAt` or the visitor's clock is more than 90 minutes past a site's latest observation, the page marks it overdue. An overdue result is not a new outage.
 - A snapshot with a `runKey` must contain this run's observation for every enabled site. A malformed or incomplete supplied snapshot fails the build; it never becomes an empty page.
 
 ## Homepage data wall

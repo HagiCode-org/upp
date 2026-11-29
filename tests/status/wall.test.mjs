@@ -44,7 +44,7 @@ test('families put the worst state first and keep configured order within a stat
     { id: 'a-map', name: 'Alpha Sitemap', samples: [sample('a-map', 9, 1)] },
     { id: 'b', name: 'Beta', samples: [] },
     { id: 'c', name: 'Gamma', samples: [sample('c', 9, 1, 'down')] },
-    { id: 'd', name: 'Delta', samples: [sample('d', 9, 30)] },
+    { id: 'd', name: 'Delta', samples: [sample('d', 9, 100)] },
   ]);
   const families = groupFamilies(snapshot);
   assert.deepEqual(families.map((family) => [family.name, family.state]), [

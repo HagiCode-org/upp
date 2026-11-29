@@ -96,7 +96,7 @@ test('mixed snapshot with a stale site is reported as stale without hiding the f
     historyResetReason: null,
     sites: [
       site('a', [sample('a', 'run-1', NOW, 'down')]),
-      site('b', [sample('b', 'run-1', '2026-10-17T11:00:00.000Z', 'up')]),
+      site('b', [sample('b', 'run-1', '2026-10-17T10:00:00.000Z', 'up')]),
     ],
   });
   validateSnapshot(snapshot, { expectedSites: [{ id: 'a' }, { id: 'b' }] });

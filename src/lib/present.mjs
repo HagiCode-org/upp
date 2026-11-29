@@ -34,7 +34,7 @@ const OVERALL_COPY = Object.freeze({
   },
 });
 
-export const FRESHNESS_NOTE = `Checks are scheduled about every 5 minutes. An observation older than ${STALE_AFTER_SECONDS / 60} minutes is marked overdue, and an overdue result is still the last observed value, not a new outage. Times are UTC.`;
+export const FRESHNESS_NOTE = `Checks are scheduled about every 30 minutes. An observation older than ${STALE_AFTER_SECONDS / 60} minutes is marked overdue, and an overdue result is still the last observed value, not a new outage. Times are UTC.`;
 
 export function formatUtc(iso) {
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runKey": "90:1",
   "generatedAt": "2026-10-17T12:00:00.000Z",
-  "checkIntervalSeconds": 300,
-  "staleAfterSeconds": 900,
+  "checkIntervalSeconds": 1800,
+  "staleAfterSeconds": 5400,
   "historyWindowDays": 30,
   "historyResetReason": "first-run",
   "sites": [

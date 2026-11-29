@@ -4,8 +4,8 @@
 
 export const SNAPSHOT_SCHEMA_VERSION = 1;
 export const CHECKPOINT_SCHEMA_VERSION = 1;
-export const CHECK_INTERVAL_SECONDS = 300;
-export const STALE_AFTER_SECONDS = 900;
+export const CHECK_INTERVAL_SECONDS = 1800;
+export const STALE_AFTER_SECONDS = 5400;
 export const HISTORY_WINDOW_DAYS = 30;
 export const RECENT_CHECK_LIMIT = 20;
 

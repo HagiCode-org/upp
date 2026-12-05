@@ -167,11 +167,11 @@ importers:
   .:
     dependencies:
       '@hagicode/hagilight':
-        specifier: 0.24.0
-        version: 0.24.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
+        specifier: 0.25.0
+        version: 0.25.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
       '@hagicode/hagilight-core':
-        specifier: 0.24.0
-        version: 0.24.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
+        specifier: 0.25.0
+        version: 0.25.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
       d3-scale:
         specifier: 4.0.2
         version: 4.0.2
@@ -381,16 +381,16 @@ packages:
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
 
-  '@hagicode/hagilight-core@0.24.0':
-    resolution: {integrity: sha512-8ocMXsFMX4hm2HBdoOeUdNlTyMe8VY7NZtLpr4Q0FvYkgoytjz6o1Vq5EO942y5MIZIRP8RlmMaeejKZruW4ZA==}
+  '@hagicode/hagilight-core@0.25.0':
+    resolution: {integrity: sha512-Nvw3uRANPiD/fTj8bqz7Y3SMUBUf9YVNRUU7zbOXRjKoKU8yUbAgNEVcd2EWN5UBtOrOcXphfmWhFgpK24b9XA==}
     peerDependencies:
       astro: '>=7'
     peerDependenciesMeta:
       astro:
         optional: true
 
-  '@hagicode/hagilight@0.24.0':
-    resolution: {integrity: sha512-RJG/lfOJ+1ywabXmygLLkknP+m0pW8skg4T4FAAtiTvPgxgJO7+ZSXXv2x4o5itS71CzqUidFWDMoEzsahBr9A==}
+  '@hagicode/hagilight@0.25.0':
+    resolution: {integrity: sha512-KsQ8O9Hd7qwie1gd1WMyTrZlUZfqzrTiHvQJB85DkkT0C/ugzW6kzybmBVKdQiwYtuBS9d8gFaZbANzbQ1zqGg==}
     peerDependencies:
       astro: '>=7'
 
@@ -1700,16 +1700,16 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@hagicode/hagilight-core@0.24.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))':
+  '@hagicode/hagilight-core@0.25.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))':
     dependencies:
       '@astrojs/rss': 4.0.19
     optionalDependencies:
       astro: 7.4.0(@types/node@24.19.2)(yaml@2.9.1)
 
-  '@hagicode/hagilight@0.24.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))':
+  '@hagicode/hagilight@0.25.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))':
     dependencies:
       '@astrojs/sitemap': 3.7.4
-      '@hagicode/hagilight-core': 0.24.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
+      '@hagicode/hagilight-core': 0.25.0(astro@7.4.0(@types/node@24.19.2)(yaml@2.9.1))
       astro: 7.4.0(@types/node@24.19.2)(yaml@2.9.1)
 
   '@img/colour@1.1.0': {}

@@ -55,11 +55,6 @@ sites:
     __dangerous__body_down_if_text_missing: "<rss"
   - name: Docker Compose Builder
     url: https://builder.hagicode.com
-  - name: Docker Compose Builder Sitemap
-    url: https://builder.hagicode.com/sitemap.xml
-    slug: docker-compose-builder-sitemap
-    expectedStatusCodes: [200]
-    __dangerous__body_down_if_text_missing: "http://www.sitemaps.org/schemas/sitemap/0.9"
   - name: Docker Compose Builder Robots
     url: https://builder.hagicode.com/robots.txt
     slug: docker-compose-builder-robots

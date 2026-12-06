@@ -34,7 +34,7 @@ pnpm run release-check    # compare registered repos' main head vs published com
 - `scripts/monitor/`: probing (`run.mjs`, `check.mjs`, `history.mjs`, `config.mjs`)
 - `scripts/release-hash/`: `run.mjs`, `fetch.mjs`
 - `.upptimerc.yml`: site manifest (Upptime-layout `sites:` list); path overridable via `UPP_SITE_MANIFEST`
-- `.github/workflows/monitor.yml`: scheduled probe (`3/5 * * * *`, `main` only), budgets via `UPP_RUN_BUDGET_MS` / `UPP_RELEASE_CHECK_BUDGET_MS`
+- `.github/workflows/monitor.yml`: scheduled probe (`3/30 * * * *`, every 30 minutes, `main` only), budgets via `UPP_RUN_BUDGET_MS` / `UPP_RELEASE_CHECK_BUDGET_MS`
 - `.github/workflows/deploy-gh-pages.yml`: downloads the monitor run's validated `dist/` artifact and publishes it to `gh-pages` (no rebuild/re-probe)
 
 ## Agent Guidelines

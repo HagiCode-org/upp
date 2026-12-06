@@ -7,7 +7,7 @@ Each result is the last observed check. Availability covers observed checks only
 ## Install and commands
 
 ```sh
-pnpm install              # installs from package-lock.json
+pnpm install              # installs from pnpm-lock.yaml
 pnpm test            # node --test over tests/**
 pnpm run build       # astro build into dist/
 pnpm run monitor     # probe enabled sites and write .monitor-data/

@@ -50,6 +50,11 @@ pnpm run release-check    # compare registered repos' main head vs published com
 
 - `README.md`
 
+## Publication
+
+- `monitor.yml` probes on a schedule (`3/30 * * * *`) and its job runs only on `main`; it uploads the validated `dist/` and `checkpoint.json` as a run artifact. `deploy-gh-pages.yml` publishes that artifact to `gh-pages` without rebuilding or re-probing.
+- Commit and push to `origin` (the NAS). `.gitea/workflows/sync-main.yml` on the NAS keeps GitHub's `main` following the NAS `main` (fast-forward only, every 30 minutes and on push to `main`); do not push to GitHub yourself.
+
 ## Package management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.

@@ -5,5 +5,6 @@ import { hagilight, hagilightFavicon } from '@hagicode/hagilight/integration';
 export default defineConfig({
   site: process.env.UPP_SITE_URL ?? 'https://status.hagicode.com',
   output: 'static',
-  integrations: [hagilight({ rss: false, llms: false }), hagilightFavicon()],
+  // PostHog, Google Analytics and 51LA are composed in StatusLayout.astro with one consent popup, so the integration's own PostHog and popup are off here.
+  integrations: [hagilight({ rss: false, llms: false, analytics: { posthog: { enabled: false } } }), hagilightFavicon()],
 });

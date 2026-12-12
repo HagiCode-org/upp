@@ -1,6 +1,10 @@
 ---
 import SEOHead from '@hagicode/hagilight/SEOHead';
 import Footer from '@hagicode/hagilight/Footer';
+import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
+import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
+import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
+import PostHog from '@hagicode/hagilight-core/PostHog';
 import { resolveFaviconHeadEntry } from '@hagicode/hagilight-core/favicon';
 import sharedFaviconUrl from '@hagicode/hagilight-core/favicon.ico';
 import '../styles/status.css';
@@ -16,6 +20,9 @@ const { title, description, wide = false } = Astro.props;
 // hagilightFavicon() only edits Astro's config head, which this layout does not render. The shared
 // icon is therefore supplied here, through SEOHead, so the page links it.
 const faviconEntry = resolveFaviconHeadEntry([], { href: sharedFaviconUrl });
+// Hagilight's shared defaults, the same measurement ID and site ID the Starlight plugin uses when nothing is configured.
+const GOOGLE_ANALYTICS_ID = 'G-EN03FMT2Q4';
+const FIFTY_ONE_LA_ID = 'L6b88a5yK4h2Xnci';
 ---
 
 <!doctype html>
@@ -24,6 +31,10 @@ const faviconEntry = resolveFaviconHeadEntry([], { href: sharedFaviconUrl });
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SEOHead page={{ title, description }} head={faviconEntry ? [faviconEntry] : []} />
+    <!-- Analytics are on by default (PostHog, Google Analytics, 51LA). Each loader waits for the visitor's consent in the popup below. -->
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId={GOOGLE_ANALYTICS_ID} consent={true} />
+    <Analytics51LA siteId={FIFTY_ONE_LA_ID} consent={true} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to service status</a>
@@ -31,5 +42,6 @@ const faviconEntry = resolveFaviconHeadEntry([], { href: sharedFaviconUrl });
       <slot />
     </main>
     <Footer locale="en-US" />
+    <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale="en-US" />
   </body>
 </html>

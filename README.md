@@ -51,12 +51,12 @@ Monitoring needs every secret referenced by an enabled target. Missing secrets f
 
 - Redirects are followed up to 10 hops, and every hop must be HTTP or HTTPS. Authentication headers are sent only to the original origin.
 - An attempt covers the whole request, redirects included, under one timeout.
-- Up to 4 targets run concurrently. A slow or failing target does not hold up the others.
+- Up to 4 targets run concurrently (`UPP_CONCURRENCY` overrides this). A slow or failing target does not hold up the others.
 - A failed attempt is retried once by default. The run keeps one final observation per target.
 - Response time is measured to response headers, in milliseconds. Transport failures have no response time.
 - Response bodies are read only for configured body-text checks, streamed within the attempt timeout with bounded matching memory, and never stored. Reading stops once the text matches.
 - Failure categories: `unexpected-status`, `missing-body-text`, `timeout`, `dns`, `tls`, `redirect`, `network`.
-- Exit codes: `0` when the run completes, including when sites are down. `2` for configuration or preflight problems, such as a missing secret, an unsupported key, or a worst-case probe time over the run budget. `1` for history access, history data, runner, or validation failures.
+- Exit codes: `0` when the run completes, including when sites are down. `2` for configuration or preflight problems, such as a missing secret, an unsupported key, or a worst-case probe time over the run budget (`UPP_RUN_BUDGET_MS`, default `600000`). `1` for history access, history data, runner, or validation failures.
 
 ## Public snapshot (`status.json`)
 

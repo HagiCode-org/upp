@@ -60,5 +60,6 @@ pnpm run release-check    # compare registered repos' main head vs published com
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
+- `overrides` in `pnpm-workspace.yaml` pins `vite` to a patched 8.3.x (the advisories are in the comment there). Do not drop it without checking its advisory.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.

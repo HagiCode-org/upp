@@ -8,10 +8,12 @@ Each result is the last observed check. Availability covers observed checks only
 
 ```sh
 pnpm install              # installs from pnpm-lock.yaml
+pnpm run dev              # astro dev server
 pnpm test            # node --test over tests/**
 pnpm run build       # astro build into dist/
 pnpm run monitor     # probe enabled sites and write .monitor-data/
 pnpm run release-check  # compare each repository's main head with its published commit
+pnpm run check:registry # registry-neutrality guard (also run in CI)
 ```
 
 Node 24 or later is required.

@@ -21,6 +21,8 @@ pnpm run build
 pnpm test
 pnpm run monitor          # probe enabled sites, write .monitor-data/
 pnpm run release-check    # compare registered repos' main head vs published commit
+pnpm run check:registry   # registry-neutrality guard (also run in CI)
+pnpm run test:registry    # node --test for the registry-neutrality guard
 ```
 
 `pnpm run build` with no `.monitor-data/status.json` renders every site in the explicit no-data state and makes no network requests; only `pnpm run monitor` probes sites. `pnpm test` runs `node --test` over `tests/**/*.test.mjs`.
@@ -33,6 +35,8 @@ pnpm run release-check    # compare registered repos' main head vs published com
 - `src/data/release-repositories.json`: registry of repositories compared by the release-hash check
 - `scripts/monitor/`: probing (`run.mjs`, `check.mjs`, `history.mjs`, `config.mjs`)
 - `scripts/release-hash/`: `run.mjs`, `fetch.mjs`
+- `scripts/check-registry-neutrality.mjs`: registry guard behind `check:registry` (tests in `scripts/check-registry-neutrality.node-test.mjs`)
+- `tests/`: `node --test` suites (`monitor/`, `release-hash/`, `status/`, `site/`) and their fixtures in `tests/fixtures/`
 - `.upptimerc.yml`: site manifest (Upptime-layout `sites:` list); path overridable via `UPP_SITE_MANIFEST`
 - `.github/workflows/monitor.yml`: scheduled probe (`3/30 * * * *`, every 30 minutes, `main` only), budgets via `UPP_RUN_BUDGET_MS` / `UPP_RELEASE_CHECK_BUDGET_MS`
 - Other env overrides: `UPP_MONITOR_OUTPUT` (default `.monitor-data/`), `UPP_RELEASE_REGISTRY` (default `src/data/release-repositories.json`), `UPP_CONCURRENCY` (default 4), `UPP_DEFAULT_BRANCH` (default `main`)

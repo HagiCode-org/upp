@@ -121,13 +121,13 @@
       "repository": "HagiCode-org/index",
       "branch": "main",
       "publicOrigin": "https://index.hagicode.com",
-      "state": "match",
+      "state": "unknown",
       "mainHash": "e40edf617f3cd15b0116c1075674c5b11c53afc5",
-      "publishedHash": "e40edf617f3cd15b0116c1075674c5b11c53afc5",
-      "publishedBranch": "main",
-      "publishedBuiltAt": "2026-10-17T09:12:00Z",
+      "publishedHash": null,
+      "publishedBranch": null,
+      "publishedBuiltAt": null,
       "checkedAt": "2026-10-17T09:35:01.000Z",
-      "reason": null
+      "reason": "metadata-not-found"
     },
     {
       "id": "omniroute-docs",
@@ -184,20 +184,6 @@
       "publishedBuiltAt": "2026-10-17T09:12:00Z",
       "checkedAt": "2026-10-17T09:35:01.000Z",
       "reason": null
-    },
-    {
-      "id": "trait",
-      "name": "Trait",
-      "repository": "HagiCode-org/trait",
-      "branch": "main",
-      "publicOrigin": "https://trait.hagicode.com",
-      "state": "unknown",
-      "mainHash": "2259f38257afdb9882ccd06a527515c855bb14b9",
-      "publishedHash": null,
-      "publishedBranch": null,
-      "publishedBuiltAt": null,
-      "checkedAt": "2026-10-17T09:35:01.000Z",
-      "reason": "metadata-not-found"
     }
   ]
 }

@@ -15,7 +15,7 @@ const scenarios = {
   // One mismatch and two unknowns with different reasons: abnormal, and the mismatch outranks the unknowns.
   mixed: observationsFor(registry, {
     site: { publishedHash: hashFor('stale:site') },
-    trait: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
+    index: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
     hagilight: { mainHash: null, mainReason: 'github-rate-limited' },
   }),
   // Only unknowns beside matches: incomplete, which must never read as normal.

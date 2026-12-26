@@ -184,20 +184,6 @@
       "publishedBuiltAt": "2026-10-17T09:12:00Z",
       "checkedAt": "2026-10-17T09:35:01.000Z",
       "reason": null
-    },
-    {
-      "id": "trait",
-      "name": "Trait",
-      "repository": "HagiCode-org/trait",
-      "branch": "main",
-      "publicOrigin": "https://trait.hagicode.com",
-      "state": "match",
-      "mainHash": "2259f38257afdb9882ccd06a527515c855bb14b9",
-      "publishedHash": "2259f38257afdb9882ccd06a527515c855bb14b9",
-      "publishedBranch": "main",
-      "publishedBuiltAt": "2026-10-17T09:12:00Z",
-      "checkedAt": "2026-10-17T09:35:01.000Z",
-      "reason": null
     }
   ]
 }

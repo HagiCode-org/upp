@@ -22,7 +22,7 @@ test('a complete run with every match summarizes as normal', () => {
   assert.deepEqual(snapshot.repositories.map((repo) => repo.id), registry.map((entry) => entry.id));
   assert.deepEqual(summarizeReleaseHashes(snapshot), {
     state: 'normal',
-    counts: { total: 14, match: 14, mismatch: 0, unknown: 0 },
+    counts: { total: 13, match: 13, mismatch: 0, unknown: 0 },
   });
 });
 
@@ -95,7 +95,7 @@ test('summary precedence is abnormal over incomplete over normal', () => {
     registry,
     observations: observationsFor(registry, {
       site: { publishedHash: hashFor('stale-site') },
-      trait: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
+      index: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
     }),
   });
   assert.equal(summarizeReleaseHashes(mismatchAndUnknown).state, 'abnormal');
@@ -106,7 +106,7 @@ test('summary precedence is abnormal over incomplete over normal', () => {
     runKey: RUN_KEY,
     registry,
     observations: observationsFor(registry, {
-      trait: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
+      index: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
     }),
   });
   assert.equal(summarizeReleaseHashes(unknownOnly).state, 'incomplete');
@@ -133,13 +133,13 @@ test('display order puts mismatches first, then unknowns, then matches, each in 
     observations: observationsFor(registry, {
       soul: { publishedHash: hashFor('old-soul') },
       cost: { publishedHash: null, publishedBranch: null, publishedBuiltAt: null, publishedReason: 'metadata-not-found' },
-      trait: { publishedHash: hashFor('old-trait') },
+      site: { publishedHash: hashFor('old-site') },
     }),
   });
   const order = orderForDisplay(snapshot.repositories).map((repo) => repo.id);
-  // Mismatches (soul, trait) in registry order, then the unknown (cost), then every match in registry order.
-  assert.deepEqual(order.slice(0, 3), ['soul', 'trait', 'cost']);
-  assert.equal(order.length, 14);
+  // Mismatches (site, soul) in registry order, then the unknown (cost), then every match in registry order.
+  assert.deepEqual(order.slice(0, 3), ['site', 'soul', 'cost']);
+  assert.equal(order.length, 13);
   assert.equal(order[3], 'hagilight');
 });
 

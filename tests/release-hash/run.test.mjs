@@ -65,11 +65,11 @@ test('an all-match run exits 0 and writes a validated snapshot with the run key'
   assert.equal(code, 0);
   const snapshot = await readSnapshot(dir);
   assert.equal(snapshot.runKey, '555:2');
-  assert.equal(snapshot.repositories.length, 14);
+  assert.equal(snapshot.repositories.length, 13);
   assert.doesNotThrow(() => validateReleaseSnapshot(snapshot, { registry }));
   assert.ok(snapshot.repositories.every((repo) => repo.state === 'match'));
-  assert.equal(lines.length, 14);
-  assert.equal(web.calls.length, 28);
+  assert.equal(lines.length, 13);
+  assert.equal(web.calls.length, 26);
 });
 
 test('a mismatch alone exits 0 and is recorded as data', async () => {
@@ -80,7 +80,7 @@ test('a mismatch alone exits 0 and is recorded as data', async () => {
   const snapshot = await readSnapshot(dir);
   const site = snapshot.repositories.find((repo) => repo.id === 'site');
   assert.equal(site.state, 'mismatch');
-  assert.equal(snapshot.repositories.filter((repo) => repo.state === 'match').length, 13);
+  assert.equal(snapshot.repositories.filter((repo) => repo.state === 'match').length, 12);
 });
 
 test('one failing repository does not stop the others from being checked', async () => {
@@ -96,7 +96,7 @@ test('one failing repository does not stop the others from being checked', async
   const docs = snapshot.repositories.find((repo) => repo.id === 'docs');
   assert.equal(docs.state, 'unknown');
   assert.equal(docs.reason, 'network');
-  assert.equal(snapshot.repositories.filter((repo) => repo.state === 'match').length, 13);
+  assert.equal(snapshot.repositories.filter((repo) => repo.state === 'match').length, 12);
 });
 
 test('a transient GitHub failure is retried once and then recorded as match', async () => {

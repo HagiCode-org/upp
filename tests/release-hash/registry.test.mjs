@@ -14,10 +14,10 @@ const entry = (overrides = {}) => ({
   ...overrides,
 });
 
-test('the registry lists the 14 compared repositories with unique ids', async () => {
+test('the registry lists the 13 compared repositories with unique ids', async () => {
   const loaded = await loadRegistry(REGISTRY_PATH);
-  assert.equal(loaded.length, 14);
-  assert.equal(new Set(loaded.map((item) => item.id)).size, 14);
+  assert.equal(loaded.length, 13);
+  assert.equal(new Set(loaded.map((item) => item.id)).size, 13);
   assert.ok(loaded.every((item) => item.branch === 'main'));
 });
 

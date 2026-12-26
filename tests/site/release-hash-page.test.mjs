@@ -94,7 +94,7 @@ test('with no snapshot the page shows No data for every repository and makes no 
   assert.match(html, /No release-hash snapshot is present in this build/);
   assert.doesNotMatch(html, /All \d+ repositories match/);
   const rows = renderedRows(html);
-  assert.equal(rows.length, 14);
+  assert.equal(rows.length, 13);
   assert.ok(rows.every((row) => row.label === 'No data'));
   const snapshot = await snapshotOf(outDir);
   assert.equal(snapshot.runKey, null);
@@ -105,7 +105,7 @@ test('with no snapshot the page shows No data for every repository and makes no 
 test('an all-match snapshot is the only case that states every repository matches', async () => {
   const { outDir } = await build({ name: 'all-match', releaseFixture: 'all-match' });
   const html = await readFile(join(outDir, 'release-hashes', 'index.html'), 'utf8');
-  assert.match(html, /All 14 repositories match their published versions/);
+  assert.match(html, /All 13 repositories match their published versions/);
   assert.equal(count(html, /<main[\s>]/g), 1);
   assert.equal(count(html, /<footer[\s>]/g), 1);
   const rows = renderedRows(html);
@@ -118,13 +118,13 @@ test('an all-match snapshot is the only case that states every repository matche
 test('a mismatch is abnormal and the rows are ordered mismatch, unknown, then match', async () => {
   const { outDir } = await build({ name: 'mixed', releaseFixture: 'mixed' });
   const html = await readFile(join(outDir, 'release-hashes', 'index.html'), 'utf8');
-  assert.match(html, /Abnormal: 1 of 14 repositories differ from their published site/);
-  assert.match(html, /11 match · 1 mismatch · 2 unknown/);
+  assert.match(html, /Abnormal: 1 of 13 repositories differ from their published site/);
+  assert.match(html, /10 match · 1 mismatch · 2 unknown/);
   const rows = renderedRows(html);
   assert.deepEqual(rows.slice(0, 3).map((row) => [row.id, row.label]), [
     ['site', 'Mismatch'],
     ['hagilight', 'Unknown'],
-    ['trait', 'Unknown'],
+    ['index', 'Unknown'],
   ]);
   assert.ok(rows.slice(3).every((row) => row.label === 'Match'));
   assert.match(html, /GitHub rate limit reached/);
@@ -136,7 +136,7 @@ test('a mismatch is abnormal and the rows are ordered mismatch, unknown, then ma
 test('unknown results without a mismatch read as incomplete, never as normal', async () => {
   const { outDir } = await build({ name: 'unknown-only', releaseFixture: 'unknown-only' });
   const html = await readFile(join(outDir, 'release-hashes', 'index.html'), 'utf8');
-  assert.match(html, /Incomplete: 2 of 14 repositories could not be compared/);
+  assert.match(html, /Incomplete: 2 of 13 repositories could not be compared/);
   assert.doesNotMatch(html, /All \d+ repositories match/);
   const rows = renderedRows(html);
   assert.deepEqual(rows.slice(0, 2).map((row) => row.id), ['cost', 'docs']);
@@ -180,7 +180,7 @@ test('loading with no snapshot is the no-data state and makes no network request
     const { snapshot, source } = await loadReleaseData({ UPP_MONITOR_OUTPUT: work, UPP_RELEASE_REGISTRY: REGISTRY_PATH });
     assert.equal(source, 'no-data');
     assert.equal(snapshot.runKey, null);
-    assert.equal(snapshot.repositories.length, 14);
+    assert.equal(snapshot.repositories.length, 13);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -238,20 +238,20 @@ test('the sync entry copy follows the release-hash state and claims normal only 
   const allMatch = await build({ name: 'entry-all-match', releaseFixture: 'all-match', statusFixture: 'all-up' });
   const matchHtml = await readFile(join(allMatch.outDir, 'index.html'), 'utf8');
   assert.match(matchHtml, /data-release-state="normal"/);
-  assert.match(matchHtml, /All 14 repositories match their published versions/);
-  assert.match(matchHtml, /class="sync-counts">14 match · 0 mismatch · 0 unknown</);
+  assert.match(matchHtml, /All 13 repositories match their published versions/);
+  assert.match(matchHtml, /class="sync-counts">13 match · 0 mismatch · 0 unknown</);
 
   const mixed = await build({ name: 'entry-mixed', releaseFixture: 'mixed', statusFixture: 'all-up' });
   const mixedHtml = await readFile(join(mixed.outDir, 'index.html'), 'utf8');
   assert.match(mixedHtml, /data-release-state="abnormal"/);
-  assert.match(mixedHtml, /Abnormal: 1 of 14 repositories differ from their published site/);
-  assert.match(mixedHtml, /class="sync-detail">11 match · 1 mismatch · 2 unknown</);
+  assert.match(mixedHtml, /Abnormal: 1 of 13 repositories differ from their published site/);
+  assert.match(mixedHtml, /class="sync-detail">10 match · 1 mismatch · 2 unknown</);
   assert.doesNotMatch(mixedHtml, /All \d+ repositories match/);
 
   const unknown = await build({ name: 'entry-unknown', releaseFixture: 'unknown-only', statusFixture: 'all-up' });
   const unknownHtml = await readFile(join(unknown.outDir, 'index.html'), 'utf8');
   assert.match(unknownHtml, /data-release-state="incomplete"/);
-  assert.match(unknownHtml, /Incomplete: 2 of 14 repositories could not be compared/);
+  assert.match(unknownHtml, /Incomplete: 2 of 13 repositories could not be compared/);
   assert.doesNotMatch(unknownHtml, /All \d+ repositories match/);
 });
 
@@ -283,7 +283,7 @@ test('a mismatch leaves the availability heading operational, and a down site le
   const downHtml = await readFile(join(down.outDir, 'index.html'), 'utf8');
   assert.match(downHtml, /summary-heading">Last observed: one or more services down</);
   assert.match(downHtml, /data-release-state="normal"/);
-  assert.match(downHtml, /All 14 repositories match their published versions/);
+  assert.match(downHtml, /All 13 repositories match their published versions/);
 });
 
 test('with no snapshot the homepage shows the no-data entry with a link and makes no fetch request', async () => {

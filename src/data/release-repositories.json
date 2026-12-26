@@ -11,6 +11,5 @@
   { "id": "omniroute-docs", "name": "OmniRoute Docs", "repository": "HagiCode-org/omniroute-docs", "branch": "main", "origin": "https://omniroute.hagicode.com" },
   { "id": "openspec-docs", "name": "OpenSpec Docs", "repository": "HagiCode-org/openspec-docs", "branch": "main", "origin": "https://openspec.hagicode.com" },
   { "id": "site", "name": "Official Website", "repository": "HagiCode-org/site", "branch": "main", "origin": "https://www.hagicode.com" },
-  { "id": "soul", "name": "Soul", "repository": "HagiCode-org/soul", "branch": "main", "origin": "https://soul.hagicode.com" },
-  { "id": "trait", "name": "Trait", "repository": "HagiCode-org/trait", "branch": "main", "origin": "https://trait.hagicode.com" }
+  { "id": "soul", "name": "Soul", "repository": "HagiCode-org/soul", "branch": "main", "origin": "https://soul.hagicode.com" }
 ]

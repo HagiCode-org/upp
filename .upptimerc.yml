@@ -153,23 +153,6 @@ sites:
     slug: soul-builder-rss
     expectedStatusCodes: [200]
     __dangerous__body_down_if_text_missing: "<rss"
-  - name: Trait Builder
-    url: https://trait.hagicode.com
-  - name: Trait Builder Sitemap
-    url: https://trait.hagicode.com/sitemap-index.xml
-    slug: trait-builder-sitemap
-    expectedStatusCodes: [200]
-    __dangerous__body_down_if_text_missing: "http://www.sitemaps.org/schemas/sitemap/0.9"
-  - name: Trait Builder Robots
-    url: https://trait.hagicode.com/robots.txt
-    slug: trait-builder-robots
-    expectedStatusCodes: [200]
-    __dangerous__body_down_if_text_missing: "User-agent:"
-  - name: Trait Builder RSS
-    url: https://trait.hagicode.com/rss.xml
-    slug: trait-builder-rss
-    expectedStatusCodes: [200]
-    __dangerous__body_down_if_text_missing: "<rss"
   - name: HagiTask
     url: https://tasks.hagicode.com
   - name: HagiTask Sitemap

@@ -1,49 +1,44 @@
+/* Colours and radius come from @hagicode/ui theme.css, which StatusLayout loads before this file.
+   The shell variables below point at its tokens. The token file switches themes on the .dark class,
+   which the script in StatusLayout sets next to data-theme. Brand values follow in the override block. */
 /* Tokens use the names hagilight's shared presentation reads (--accent, --font-sans, --font-mono). */
 :root {
   color-scheme: light;
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --fg: #14181f;
-  --muted: #545d6b;
-  --line: rgba(0, 0, 0, 0.14);
-  --accent: #0060cc;
-  --accent-ink: #ffffff;
-  --up: #17653a;
-  --down: #a4262c;
-  --warn: #7a4f00;
+  --bg: var(--background);
+  --surface: var(--card);
+  --fg: var(--foreground);
+  --muted: var(--muted-foreground);
+  --line: color-mix(in oklab, var(--border) 50%, transparent);
+  --accent: var(--primary);
+  --accent-ink: var(--primary-foreground);
+  /* Status text uses the token file's validation text colours: readable on the card in both themes. */
+  --up: var(--validation-success-text);
+  --down: var(--validation-error-text);
+  --warn: var(--validation-warning-text);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
   --font-mono: "SF Mono", Menlo, "Cascadia Code", Consolas, "Roboto Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0e1116;
-    --surface: #161b22;
-    --fg: #e8ecf1;
-    --muted: #a6afbb;
-    --line: rgba(255, 255, 255, 0.16);
-    --accent: #4da3ff;
-    --accent-ink: #0a1020;
-    --up: #5fd38a;
-    --down: #ff8a80;
-    --warn: #f2c35b;
-  }
+:root.dark {
+  color-scheme: dark;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --fg: #e8ecf1;
-  --muted: #a6afbb;
-  --line: rgba(255, 255, 255, 0.16);
-  --accent: #4da3ff;
-  --accent-ink: #0a1020;
-  --up: #5fd38a;
-  --down: #ff8a80;
-  --warn: #f2c35b;
+/* Brand values on top of theme.css. Upp keeps its blue accent instead of the token green.
+   html:root and html.dark outrank the token file's :root and .dark whatever the stylesheet order. */
+html:root {
+  --primary: #0060cc;
+  --primary-foreground: #ffffff;
+  --primary-text: #0060cc;
+  --ring: #0060cc;
+  --radius: 0.75rem;
+}
+
+html.dark {
+  --primary: #4da3ff;
+  --primary-foreground: #0a1020;
+  --primary-text: #4da3ff;
+  --ring: #4da3ff;
 }
 
 * {
@@ -107,7 +102,7 @@ h2 {
 .summary {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   padding: 1.125rem 1.25rem;
 }
 
@@ -461,7 +456,7 @@ dl {
 .sync-entry {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   padding: 1rem 1.125rem;
   min-width: 0;
 }
@@ -869,7 +864,7 @@ dl {
   margin: 0.375rem 0 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
 }

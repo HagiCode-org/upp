@@ -7,6 +7,7 @@ import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
 import PostHog from '@hagicode/hagilight-core/PostHog';
 import { resolveFaviconHeadEntry } from '@hagicode/hagilight-core/favicon';
 import sharedFaviconUrl from '@hagicode/hagilight-core/favicon.ico';
+import '@hagicode/ui/theme.css';
 import '../styles/status.css';
 
 interface Props {
@@ -30,6 +31,20 @@ const FIFTY_ONE_LA_ID = 'L6b88a5yK4h2Xnci';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Follows the OS colour scheme as before. Sets data-theme and the .dark class that theme.css keys on, before first paint. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          const theme = media.matches ? 'dark' : 'light';
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+        };
+        apply();
+        media.addEventListener('change', apply);
+      })();
+    </script>
     <SEOHead page={{ title, description }} head={faviconEntry ? [faviconEntry] : []} />
     <!-- Analytics are on by default (PostHog, Google Analytics, 51LA). Each loader waits for the visitor's consent in the popup below. -->
     <PostHog framework="astro" consent={true} />

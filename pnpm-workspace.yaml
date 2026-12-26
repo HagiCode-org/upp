@@ -6,6 +6,10 @@
 allowBuilds:
   fsevents: false
 
+# @hagicode/ui lists React, Tailwind and Radix as required peers. upp only imports its theme.css and
+# renders static Astro pages, so those peers must not be installed here.
+autoInstallPeers: false
+
 # pnpm 12 rejects packages younger than its default minimumReleaseAge (1 day). First-party packages
 # are published and consumed the same day, so exempt only that scope.
 minimumReleaseAgeExclude:

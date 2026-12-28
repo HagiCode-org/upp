@@ -49,6 +49,7 @@ pnpm run test:registry    # node --test for the registry-neutrality guard
 - `status.json` / `release-hash.json` are built only from a validated snapshot; a malformed or incomplete snapshot fails the build rather than producing a partial page.
 - Response bodies are read only for configured body-text checks and are never stored; secrets referenced by `headers.secret` are read from environment variables, never written to output.
 - Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` pinned to the same exact version.
+- Colours and radius come from `@hagicode/ui/theme.css`, loaded in `src/layouts/StatusLayout.astro` before `src/styles/status.css`. Only the theme CSS is used, so keep `autoInstallPeers: false` in `pnpm-workspace.yaml` (it keeps React, Tailwind and Radix out).
 - To add a release-hash target, append an entry to `src/data/release-repositories.json` with a unique `id` and an exact HTTPS `origin` (no path/query/credentials), then run `pnpm run release-check` locally with `GITHUB_TOKEN` set.
 
 ## References

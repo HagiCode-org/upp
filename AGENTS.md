@@ -32,6 +32,8 @@ pnpm run test:registry    # node --test for the registry-neutrality guard
 - `src/lib/`: status/release-hash domain logic (`status.mjs`, `load-status.mjs`, `release-hash.mjs`, `load-release-hash.mjs`, `paths.mjs`, `present.mjs`, `wall.mjs`, `wall-charts.mjs`)
 - `src/pages/`: `index.astro` (status wall), `status.json.ts`, `release-hashes.astro`, `release-hash.json.ts`
 - `src/components/status/`, `src/components/wall/`: Astro/UI components
+- `src/layouts/StatusLayout.astro`: page shell (theme CSS, analytics and consent popup)
+- `src/scripts/`: browser scripts (`status-freshness.js`, `wall-readout.js`); `src/styles/status.css`: page styles
 - `src/data/release-repositories.json`: registry of repositories compared by the release-hash check
 - `scripts/monitor/`: probing (`run.mjs`, `check.mjs`, `history.mjs`, `config.mjs`)
 - `scripts/release-hash/`: `run.mjs`, `fetch.mjs`

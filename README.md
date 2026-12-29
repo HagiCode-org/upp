@@ -94,7 +94,7 @@ Grouping uses the display names, so renaming a probe can move it to another row.
 
 `/release-hashes/` compares each registered repository's `main` head commit on GitHub with the commit its published site was built from, read from `/.well-known/hagilight.metadata.json`. The page is cross-linked from the service status page, and the same validated data is served as `/release-hash.json`.
 
-The service status homepage shows a compact sync check entry directly after the availability summary and before the services list. It gives the sync state and the per-state counts, and links to `/release-hashes/`. It reads the same snapshot at build time, so a build without a snapshot shows the no-data entry, and an invalid snapshot fails the homepage build as it fails the release-hash page. A sync result never changes the availability summary, and an outage never changes the sync entry.
+The service status homepage shows a compact sync check entry after the availability summary and response-time charts, before the services list. It gives the sync state and the per-state counts, and links to `/release-hashes/`. It reads the same snapshot at build time, so a build without a snapshot shows the no-data entry, and an invalid snapshot fails the homepage build as it fails the release-hash page. A sync result never changes the availability summary, and an outage never changes the sync entry.
 
 ### Registry
 

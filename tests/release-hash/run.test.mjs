@@ -251,3 +251,23 @@ test('the package script runs the check entry point, and the entry exits 2 witho
   });
   await assert.rejects(readFile(join(dir, 'release-hash.json')));
 });
+
+test('commits that touch only ignored paths are not a mismatch, and any other file still is', async () => {
+  const entry = registry.find((item) => item.id === 'hagitask-site');
+  assert.deepEqual(entry.ignoredPaths, ['community-packages.commit']);
+  const published = hashFor('deployed');
+  const web = (files, status = 'ahead') => {
+    const healthy = healthyWeb([entry], { publishedFor: () => published.slice(0, 12) });
+    return fakeFetch(async (url, init) => (url.includes('/compare/')
+      ? new Response(JSON.stringify({ status, base_commit: { sha: published }, files: files.map((filename) => ({ filename })) }))
+      : healthy(url, init)));
+  };
+  const stateFor = async (fake) => {
+    const dir = await outputDir();
+    const snapshot = await runReleaseCheck({ registry: [entry], env: envFor(dir), outputDir: dir, fetch: fake.fetch, now: fixedClock });
+    return snapshot.repositories[0].state;
+  };
+  assert.equal(await stateFor(web(['community-packages.commit'])), 'match');
+  assert.equal(await stateFor(web(['community-packages.commit', 'src/index.ts'])), 'mismatch');
+  assert.equal(await stateFor(web(['community-packages.commit'], 'diverged')), 'mismatch');
+});

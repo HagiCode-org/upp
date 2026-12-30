@@ -7,6 +7,8 @@ export const MAX_REDIRECTS = 5;
 export const MAX_METADATA_BYTES = 64 * 1024;
 export const METADATA_PATH = '/.well-known/hagilight.metadata.json';
 const MAX_GITHUB_BYTES = 1024;
+// A comparison carries commit metadata and patches. One that is larger is left as a mismatch.
+const MAX_COMPARE_BYTES = 256 * 1024;
 const GITHUB_API = 'https://api.github.com';
 const USER_AGENT = 'hagicode-upp-release-check';
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
@@ -130,6 +132,44 @@ export async function fetchMainHash(entry, {
     }
     const hash = text?.trim() ?? '';
     return MAIN_HASH.test(hash) ? { hash, reason: null } : failed('github-invalid-response');
+  } finally {
+    scope.done();
+  }
+}
+
+// For an entry with `ignoredPaths`: when `main` is ahead of the published commit only by changes to those files,
+// which the site's deploy workflow ignores, returns the published commit in full. Every other outcome, including
+// a failed request, returns null, so the repository stays a mismatch.
+export async function fetchUndeployedBase(entry, { main, published }, {
+  token,
+  fetch: fetchImpl = globalThis.fetch,
+  timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
+  signal,
+} = {}) {
+  const url = `${GITHUB_API}/repos/${entry.repository}/compare/${published}...${main}`;
+  const headers = {
+    accept: 'application/vnd.github+json',
+    'user-agent': USER_AGENT,
+    'x-github-api-version': '2022-11-28',
+  };
+  if (token) {
+    headers.authorization = `Bearer ${token}`;
+  }
+  const scope = requestScope({ timeoutMs, signal });
+  try {
+    const response = await fetchImpl(url, { method: 'GET', headers, redirect: 'manual', signal: scope.signal });
+    if (response.status < 200 || response.status > 299) {
+      await discard(response);
+      return null;
+    }
+    const { status, base_commit: base, files } = JSON.parse(await readBounded(response, MAX_COMPARE_BYTES));
+    const ignoredOnly = status === 'ahead' && files.length > 0 && files.every(
+      (file) => entry.ignoredPaths.includes(file.filename)
+        && (file.previous_filename === undefined || entry.ignoredPaths.includes(file.previous_filename)),
+    );
+    return ignoredOnly && MAIN_HASH.test(base.sha) && base.sha.startsWith(published) ? base.sha : null;
+  } catch {
+    return null;
   } finally {
     scope.done();
   }

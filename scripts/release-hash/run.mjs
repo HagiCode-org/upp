@@ -8,12 +8,13 @@ import { pathToFileURL } from 'node:url';
 import {
   ReleaseHashDataError,
   buildReleaseSnapshot,
+  classify,
   loadRegistry,
   validateReleaseSnapshot,
 } from '../../src/lib/release-hash.mjs';
 import { defaultOutputDir, defaultReleaseRegistryPath } from '../../src/lib/paths.mjs';
 import { toUtcTimestamp } from '../../src/lib/status.mjs';
-import { DEFAULT_REQUEST_TIMEOUT_MS, fetchMainHash, fetchPublishedHash } from './fetch.mjs';
+import { DEFAULT_REQUEST_TIMEOUT_MS, fetchMainHash, fetchPublishedHash, fetchUndeployedBase } from './fetch.mjs';
 
 export const DEFAULT_CONCURRENCY = 4;
 export const DEFAULT_BUDGET_MS = 120_000;
@@ -60,9 +61,15 @@ async function checkRepository(entry, { token, fetch, timeoutMs, signal, now }) 
     withRetry(() => fetchMainHash(entry, { token, fetch, timeoutMs, signal })),
     withRetry(() => fetchPublishedHash(entry, { fetch, timeoutMs, signal })),
   ]);
+  // `mainHash` is the newest commit that needs a deploy, so commits touching only `ignoredPaths` are stepped over.
+  let mainHash = main.hash;
+  if (entry.ignoredPaths && classify(mainHash, published.hash) === 'mismatch') {
+    const hashes = { main: mainHash, published: published.hash };
+    mainHash = (await fetchUndeployedBase(entry, hashes, { token, fetch, timeoutMs, signal })) ?? mainHash;
+  }
   return {
     id: entry.id,
-    mainHash: main.hash,
+    mainHash,
     mainReason: main.reason,
     publishedHash: published.hash,
     publishedBranch: published.branch,
@@ -139,7 +146,8 @@ export async function main({ env = process.env, fetch = globalThis.fetch, now = 
   try {
     budgetMs = parseBudgetMs(env.UPP_RELEASE_CHECK_BUDGET_MS);
     registry = await loadRegistry(defaultReleaseRegistryPath(env));
-    assertBudgetFits(registry.length, { budgetMs });
+    // An entry with `ignoredPaths` can need one more request.
+    assertBudgetFits(registry.length + registry.filter((entry) => entry.ignoredPaths).length, { budgetMs });
   } catch (error) {
     if (error instanceof ReleaseHashDataError || error instanceof ReleaseCheckConfigurationError) {
       console.error(`${error.name}: ${error.message}`);

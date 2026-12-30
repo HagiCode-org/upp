@@ -113,10 +113,12 @@ To add a repository, append an entry with a new `id`, make sure its site emits t
 
 The summary is `abnormal` when any repository mismatches, `incomplete` when none mismatch but some are unknown, and `normal` only when every repository matches. Unknown reasons are one of: `github-not-found`, `github-forbidden`, `github-rate-limited`, `github-error`, `github-invalid-response`, `metadata-not-found`, `metadata-http-error`, `metadata-invalid`, `metadata-commit-unknown`, `too-large`, `timeout`, `dns`, `tls`, `redirect`, `network`, and `not-checked`. A `200` response whose `Content-Type` is `text/html` is the site's fallback page for a file that was not published, so it is reported as `metadata-not-found` before the body is read.
 
+A registry entry may list `ignoredPaths`, the files the site's deploy workflow ignores. When `main` is ahead of the published commit only by changes to those files, the check reports the published commit as `mainHash` and the repository as `match`. `hagitask-site` uses this for `community-packages.commit`, which its sync workflow commits after a deploy.
+
 ### `release-hash.json`
 
 - `schemaVersion` (1), `generatedAt` (UTC), and `runKey` (`null` only for the local no-data state; otherwise `<run-id>:<run-attempt>` or `local:<time>`).
-- `repositories[]` in registry order: `id`, `name`, `repository`, `branch`, `publicOrigin`, `state`, `mainHash` (40 hex or `null`), `publishedHash` (7 to 64 hex or `null`), `publishedBranch`, `publishedBuiltAt`, `checkedAt`, and `reason` (`null` for `match` and `mismatch`).
+- `repositories[]` in registry order: `id`, `name`, `repository`, `branch`, `publicOrigin`, `state`, `mainHash` (40 hex or `null`; the `main` head, except for an entry with `ignoredPaths`), `publishedHash` (7 to 64 hex or `null`), `publishedBranch`, `publishedBuiltAt`, `checkedAt`, and `reason` (`null` for `match` and `mismatch`).
 
 The file never contains tokens or response bodies. Reasons are fixed categories, so response text cannot reach the output.
 

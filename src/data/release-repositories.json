@@ -5,7 +5,7 @@
   { "id": "cost", "name": "Cost", "repository": "HagiCode-org/cost", "branch": "main", "origin": "https://cost.hagicode.com" },
   { "id": "docker-compose-builder", "name": "Docker Compose Builder", "repository": "HagiCode-org/docker-compose-builder", "branch": "main", "origin": "https://builder.hagicode.com" },
   { "id": "docs", "name": "Docs", "repository": "HagiCode-org/docs", "branch": "main", "origin": "https://docs.hagicode.com" },
-  { "id": "hagitask-site", "name": "HagiTask Site", "repository": "HagiCode-org/hagitask-site", "branch": "main", "origin": "https://tasks.hagicode.com" },
+  { "id": "hagitask-site", "name": "HagiTask Site", "repository": "HagiCode-org/hagitask-site", "branch": "main", "origin": "https://tasks.hagicode.com", "ignoredPaths": ["community-packages.commit"] },
   { "id": "impeccable-site", "name": "Impeccable Site", "repository": "HagiCode-org/impeccable-site", "branch": "main", "origin": "https://impeccable.hagicode.com" },
   { "id": "index", "name": "Index", "repository": "HagiCode-org/index", "branch": "main", "origin": "https://index.hagicode.com" },
   { "id": "omniroute-docs", "name": "OmniRoute Docs", "repository": "HagiCode-org/omniroute-docs", "branch": "main", "origin": "https://omniroute.hagicode.com" },

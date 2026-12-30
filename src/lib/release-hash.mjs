@@ -135,7 +135,12 @@ export function validateRegistry(entries) {
     if (url.protocol !== 'https:' || url.origin !== raw.origin) {
       fail(`${raw.id}.origin must be an absolute HTTPS origin without credentials, path, query or fragment`);
     }
-    return { id: raw.id, name, repository: raw.repository, branch: 'main', origin: raw.origin };
+    const entry = { id: raw.id, name, repository: raw.repository, branch: 'main', origin: raw.origin };
+    if (raw.ignoredPaths !== undefined) {
+      entry.ignoredPaths = requireArray(raw.ignoredPaths, `${raw.id}.ignoredPaths`)
+        .map((path) => requireString(path, `${raw.id}.ignoredPaths entry`));
+    }
+    return entry;
   });
 }
 

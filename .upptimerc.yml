@@ -322,6 +322,26 @@ sites:
     slug: hagicode-gallery-rss
     expectedStatusCodes: [200]
     __dangerous__body_down_if_text_missing: "<rss"
+  - name: HagiCode UI Demo
+    url: https://ui.hagicode.com/
+    slug: ui
+    expectedStatusCodes: [200]
+  - name: HagiCode Web Demo
+    url: https://web-demo.hagicode.com/
+    slug: web-demo
+    expectedStatusCodes: [200]
+  - name: HagiCode Desktop Demo
+    url: https://desktop-demo.hagicode.com/
+    slug: desktop-demo
+    expectedStatusCodes: [200]
+  - name: SuperDucky Demo
+    url: https://sd-demo.hagicode.com/
+    slug: sd-demo
+    expectedStatusCodes: [200]
+  - name: ModSift Demo
+    url: https://modsift-demo.hagicode.com/
+    slug: modsift-demo
+    expectedStatusCodes: [200]
 
 status-website:
   cname: status.hagicode.com

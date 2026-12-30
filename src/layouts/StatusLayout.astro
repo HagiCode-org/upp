@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_GOOGLE_ANALYTICS_ID, DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import SEOHead from '@hagicode/hagilight/SEOHead';
 import Footer from '@hagicode/hagilight/Footer';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
@@ -22,8 +23,8 @@ const { title, description, wide = false } = Astro.props;
 // icon is therefore supplied here, through SEOHead, so the page links it.
 const faviconEntry = resolveFaviconHeadEntry([], { href: sharedFaviconUrl });
 // Hagilight's shared defaults, the same measurement ID and site ID the Starlight plugin uses when nothing is configured.
-const GOOGLE_ANALYTICS_ID = 'G-EN03FMT2Q4';
-const FIFTY_ONE_LA_ID = 'L6b88a5yK4h2Xnci';
+const GOOGLE_ANALYTICS_ID = DEFAULT_GOOGLE_ANALYTICS_ID;
+const FIFTY_ONE_LA_ID = DEFAULT_FIFTY_ONE_LA_ID;
 ---
 
 <!doctype html>

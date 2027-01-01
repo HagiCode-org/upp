@@ -1314,3 +1314,11 @@ details[open] > .family-row .chevron {
     transform: scaleX(0);
   }
 }
+
+.status-header {
+  --hagilight-header-bg: var(--background);
+  --hagilight-header-color: var(--foreground);
+  --hagilight-header-border: var(--border);
+  --hagilight-header-accent: var(--primary);
+  --hagilight-header-accent-color: var(--primary-foreground);
+}

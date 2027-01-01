@@ -2,6 +2,7 @@
 import { DEFAULT_GOOGLE_ANALYTICS_ID, DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import SEOHead from '@hagicode/hagilight/SEOHead';
 import Footer from '@hagicode/hagilight/Footer';
+import Header from '@hagicode/hagilight/Header';
 import Analytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 import CookieConsent from '@hagicode/hagilight-core/CookieConsent';
 import GoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
@@ -54,6 +55,15 @@ const FIFTY_ONE_LA_ID = DEFAULT_FIFTY_ONE_LA_ID;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to service status</a>
+    <Header
+      locale="en-US"
+      brand={{ name: 'HagiCode Status', logo: sharedFaviconUrl, href: import.meta.env.BASE_URL }}
+      nav={[
+        { label: 'Services', href: import.meta.env.BASE_URL },
+      ]}
+      links={{ siteId: 'status', siteUrl: 'https://status.hagicode.com' }}
+      class="status-header"
+    />
     <main id="main" class:list={["status-main", { "status-main--wall": wide }]} tabindex="-1">
       <slot />
     </main>
